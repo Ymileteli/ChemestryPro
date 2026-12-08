@@ -52,7 +52,7 @@ body{
   color:var(--text);min-height:100vh;
   position:relative;
 }
-/* Радужная полоса сверху */
+
 body::before{
   content:"";position:fixed;top:0;left:0;right:0;height:4px;
   background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ec4899);
@@ -64,7 +64,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,td:focus-visible{
   outline:2px solid var(--accent);outline-offset:2px;
 }
 
-/* ===== HEADER ===== */
+
 header{
   background:var(--surface);
   border-bottom:1px solid var(--border);
@@ -96,7 +96,7 @@ header h1{
 }
 .theme-toggle:hover{transform:scale(1.05);box-shadow:var(--shadow)}
 
-/* ===== FILTERS ===== */
+
 .filters{
   display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;
   background:var(--surface);border-bottom:1px solid var(--border);
@@ -112,7 +112,7 @@ header h1{
 }
 .filters input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
 
-/* ===== PERIODIC TABLE ===== */
+
 .table-wrap{
   overflow-x:auto;padding:16px;-webkit-overflow-scrolling:touch;
 }
@@ -151,7 +151,7 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
 [data-theme="dark"] td.type-amphoteric{background:linear-gradient(135deg,#1e3a5f,#3730a3);color:#dbeafe}
 [data-theme="dark"] td.type-noble{background:linear-gradient(135deg,#4c1d95,#7e22ce);color:#ede9fe}
 
-/* ===== SECTIONS ===== */
+
 .calc-section{max-width:800px;margin:28px auto;padding:0 16px}
 .calc-section h2,.formulas-section h2,.ref-tables-section h2,.trainer-section h2,.guide-section h2{
   font-size:1.5rem;margin-bottom:12px;
@@ -194,7 +194,7 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
   border-left:4px solid var(--accent);
 }
 
-/* ===== FORMULAS ===== */
+
 .formulas-section{
   max-width:1000px;margin:44px auto;padding:28px 16px;
   background:var(--surface);
@@ -309,7 +309,7 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
 [data-theme="dark"] .formula-card .tip{background:#422006;color:#fde68a;border-left-color:#eab308}
 .formulas-section .empty-message{text-align:center;padding:24px;color:var(--text2);font-size:15px}
 
-/* ===== REF TABLES ===== */
+
 .ref-tables-section{
   max-width:1000px;margin:44px auto;padding:28px 16px;
   background:var(--surface);
@@ -355,7 +355,7 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
 }
 [data-theme="dark"] .ref-panel .note{background:#422006;color:#fde68a}
 
-/* ===== TRAINER ===== */
+
 .trainer-section{max-width:800px;margin:28px auto;padding:0 16px}
 .trainer-card{
   background:var(--surface);border-radius:var(--radius);padding:22px;
@@ -421,7 +421,7 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
 .guide-section{max-width:800px;margin:28px auto;padding:0 16px 90px}
 .guide-section p{margin-bottom:10px}
 
-/* ===== MODAL & COMPARE ===== */
+
 .modal-overlay{
   position:fixed;inset:0;background:rgba(15,23,42,.55);
   display:flex;align-items:center;justify-content:center;z-index:400;padding:16px;
@@ -667,11 +667,11 @@ td.type-noble{background:linear-gradient(135deg,var(--noble-l),var(--noble));col
 </section>
 
 <script>
-/* ============ НЕ ВОССТАНАВЛИВАТЬ СКРОЛЛ ПРИ ПЕРЕЗАГРУЗКЕ ============ */
+
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("load", () => window.scrollTo(0, 0));
 
-/* ============ ДАННЫЕ ЭЛЕМЕНТОВ ============ */
+
 function subgroupOf(g){return(g<=2||g>=13)?"A":"B";}
 const raw=[
 [1,"H","Водород","Hydrogenium",1.008,1,1,"N",true,[1],["+1","-1"]],
@@ -872,7 +872,7 @@ function getTasks(z,sym,ar){
   return[{condition:`Вычислите молярную массу простого вещества ${sym} (Ar = ${ar}).`,solution:`M(${sym}) = ${ar} г/моль.`}];
 }
 
-/* ============ ТАБЛИЦА ============ */
+
 const tableHead=document.getElementById("tableHead");
 const tableBody=document.getElementById("tableBody");
 let hr="<tr><th></th>";
@@ -918,7 +918,7 @@ function handleCellKey(e,z){
   }
 }
 
-/* ============ ФИЛЬТРЫ ============ */
+
 const searchInput=document.getElementById("searchInput");
 const filterPeriod=document.getElementById("filterPeriod");
 const filterGroup=document.getElementById("filterGroup");
@@ -945,7 +945,7 @@ filterGroup.addEventListener("change",applyFilters);
 filterType.addEventListener("change",applyFilters);
 schoolOnly.addEventListener("change",applyFilters);
 
-/* ============ КАРТОЧКА ============ */
+
 let compareList=[];
 function openCard(z){
   const el=elements[z-1];
@@ -1003,7 +1003,7 @@ function renderCompareBar(){
 }
 function removeFromCompare(z){compareList=compareList.filter(x=>x!==z);renderCompareBar();}
 
-/* ============ КАЛЬКУЛЯТОРЫ ============ */
+
 const AR_MAP={};
 elements.forEach(el=>{AR_MAP[el.symbol]=el.ar;});
 
@@ -1101,7 +1101,7 @@ document.querySelectorAll(".calc-tabs button").forEach(b=>{
   });
 });
 
-/* ============ СПРАВОЧНЫЕ ТАБЛИЦЫ ============ */
+
 const refData={
   density:{title:"Плотность веществ",groups:[
     {name:"Твёрдые тела, кг/м³",cols:["Вещество","ρ, кг/м³","ρ, г/см³"],rows:[
@@ -1239,9 +1239,9 @@ function openRefTable(key){
   document.getElementById("refTables").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* ============ ФОРМУЛЫ ============ */
+
 const formulasData=[
-  // ХИМИЯ — РАСЧЁТЫ
+  
   {id:"mr",subject:"chem",topic:"calc",grade:"8",title:"Относительная молекулярная масса",formula:"M<sub>r</sub> = Σ A<sub>r</sub>",relatedTable:"molarMasses",what:"Сумма относительных атомных масс всех атомов в молекуле.",symbols:[{sym:"M<sub>r</sub>",desc:"молекулярная масса"},{sym:"A<sub>r</sub>",desc:"атомная масса элемента"}],example:{task:"M<sub>r</sub>(H₂SO₄)",steps:["2·1 + 32 + 4·16","= 2 + 32 + 64","= 98"],answer:"M<sub>r</sub> = 98"},tip:"Индекс умножается на Ar каждого элемента."},
   {id:"molar-mass",subject:"chem",topic:"calc",grade:"8",title:"Молярная масса",formula:"M = m / n",formulaDetails:"m = M · n &nbsp;|&nbsp; n = m / M",relatedTable:"molarMasses",what:"Масса одного моля вещества в г/моль. Численно = Mr.",symbols:[{sym:"M",desc:"молярная масса",unit:"г/моль"},{sym:"m",desc:"масса",unit:"г"},{sym:"n",desc:"количество",unit:"моль"}],example:{task:"Масса 2 моль H₂O",steps:["M(H₂O) = 18 г/моль","m = 18 · 2","m = 36 г"],answer:"m = 36 г"},tip:"M и Mr численно равны, но M имеет единицу г/моль."},
   {id:"amount-mass",subject:"chem",topic:"calc",grade:"8",title:"Количество вещества по массе",formula:"n = m / M",relatedTable:"molarMasses",what:"Находит моли через массу и молярную массу.",symbols:[{sym:"n",desc:"моли",unit:"моль"},{sym:"m",desc:"масса",unit:"г"},{sym:"M",desc:"молярная масса",unit:"г/моль"}],example:{task:"n для 36 г H₂O",steps:["n = 36 / 18"],answer:"n = 2 моль"},tip:"Универсальная формула для большинства задач."},
@@ -1249,54 +1249,54 @@ const formulasData=[
   {id:"amount-particles",subject:"chem",topic:"calc",grade:"8",title:"Количество вещества через число частиц",formula:"n = N / N<sub>A</sub>",what:"Моли через число частиц и постоянную Авогадро.",symbols:[{sym:"N",desc:"число частиц"},{sym:"N<sub>A</sub>",desc:"6,02·10²³ моль⁻¹"}],example:{task:"n для 3,01·10²³ молекул",steps:["n = 3,01·10²³ / 6,02·10²³"],answer:"n = 0,5 моль"},tip:"NA — число частиц в одном моле вещества."},
   {id:"particles",subject:"chem",topic:"calc",grade:"8",title:"Число частиц",formula:"N = n · N<sub>A</sub>",what:"Сколько атомов/молекул в данном количестве вещества.",symbols:[{sym:"N",desc:"число частиц"},{sym:"n",desc:"моли"},{sym:"N<sub>A</sub>",desc:"6,02·10²³"}],example:{task:"N в 0,5 моль",steps:["N = 0,5 · 6,02·10²³"],answer:"N = 3,01·10²³"},tip:"NA ≈ 6,02·10²³ моль⁻¹."},
   {id:"mass-fraction-el",subject:"chem",topic:"calc",grade:"8",title:"Массовая доля элемента",formula:"ω(Э) = (n·A<sub>r</sub>) / M<sub>r</sub> · 100%",what:"Доля массы элемента в веществе. Сумма ω всех элементов = 100%.",symbols:[{sym:"ω",desc:"массовая доля",unit:"%"},{sym:"n",desc:"число атомов элемента"}],example:{task:"ω(O) в H₂O",steps:["Mr(H₂O) = 18","ω(O) = 16/18 · 100%"],answer:"ω(O) ≈ 88,9%"},tip:"Проверка: сумма ω = 100%."},
-  // ХИМИЯ — ВАЛЕНТНОСТЬ
+  
   {id:"valence",subject:"chem",topic:"valence",grade:"8",title:"Правило валентности",formula:"a·y = b·x",formulaDetails:"A<sup>a</sup><sub>x</sub>B<sup>b</sup><sub>y</sub>",what:"Валентности элементов уравновешивают друг друга.",symbols:[{sym:"a,b",desc:"валентности"},{sym:"x,y",desc:"индексы"}],example:{task:"Al₂O₃ по Al(III) и O(II)",steps:["НОК(3,2) = 6","Индекс Al: 6/3 = 2","Индекс O: 6/2 = 3"],answer:"Al₂O₃"},tip:"Постоянные: H(I), O(II), F(I), Na(I), K(I), Ca(II), Mg(II), Al(III)."},
   {id:"oxstate",subject:"chem",topic:"oxstate",grade:"8",title:"Степени окисления: правила",formula:"Σ СО = 0 (в молекуле)",formulaDetails:"Σ СО = заряд иона",what:"Условный заряд атома. O обычно −2, H обычно +1, простые = 0.",symbols:[{sym:"СО",desc:"степень окисления"}],example:{task:"СО(S) в H₂SO₄",steps:["H: +2, O: −8","2 + x − 8 = 0","x = +6"],answer:"СО(S) = +6"},tip:"Не путайте СО и валентность."},
   {id:"oxstate-exc",subject:"chem",topic:"oxstate",grade:"9",title:"Исключения в степенях окисления",formula:"H₂O₂: O = −1",formulaDetails:"OF₂: O = +2 &nbsp;|&nbsp; NaH: H = −1",what:"Правила «O −2, H +1» работают не всегда.",symbols:[{sym:"H₂O₂",desc:"пероксид",unit:"O: −1"},{sym:"NaH",desc:"гидрид",unit:"H: −1"}],example:{task:"СО(O) в H₂O₂",steps:["H: +2","2·(−1) = −2","+2 − 2 = 0 ✓"],answer:"СО(O) = −1"},tip:"Ищите исключения, если сумма ≠ 0."},
-  // ХИМИЯ — УРАВНЕНИЯ
+
   {id:"balance",subject:"chem",topic:"equations",grade:"8",title:"Закон сохранения массы",formula:"m(реагентов) = m(продуктов)",what:"Число атомов каждого элемента слева и справа одинаково.",symbols:[{sym:"коэффициент",desc:"число перед формулой"},{sym:"индекс",desc:"число атомов в формуле"}],example:{task:"Al + O₂ → Al₂O₃",steps:["4Al + 3O₂ = 2Al₂O₃","Проверка Al: 4 = 2·2","Проверка O: 6 = 2·3"],answer:"4Al + 3O₂ = 2Al₂O₃"},tip:"Сначала металлы, потом неметаллы, в конце H и O."},
   {id:"reaction-types",subject:"chem",topic:"reactions",grade:"8",title:"Типы реакций",formula:"Соединение: A+B → AB",formulaDetails:"Разложение: AB → A+B<br>Замещение: A+BC → AC+B<br>Обмен: AB+CD → AD+CB",what:"4 основных типа реакций по числу реагентов и продуктов.",symbols:[{sym:"соединение",desc:"из нескольких — одно"},{sym:"разложение",desc:"из одного — несколько"},{sym:"замещение",desc:"простое + сложное"},{sym:"обмен",desc:"два сложных обмениваются"}],example:{task:"Fe + CuSO₄ → FeSO₄ + Cu",steps:["Fe — простое, CuSO₄ — сложное","Продукты: соль + металл","Простое вытеснило часть сложного"],answer:"Замещение"},tip:"Обмен идёт до конца при осадке, газе или воде."},
   {id:"periodic-law",subject:"chem",topic:"reactions",grade:"8",title:"Периодический закон",formula:"Свойства элементов зависят от заряда ядра",what:"Свойства элементов и соединений периодически зависят от заряда ядра.",symbols:[{sym:"Z",desc:"заряд ядра"}],example:{task:"Как меняются свойства в периоде?",steps:["Слева направо: металлические ↓, неметаллические ↑","Сверху вниз в группе: металлические ↑","Радиус атома: слева направо ↓, сверху вниз ↑"],answer:"В периоде металлические свойства ослабевают"},tip:"Отражение периодического закона — таблица Менделеева."},
-  // ХИМИЯ — КЛАССЫ
+
   {id:"oxides",subject:"chem",topic:"classes",grade:"8",title:"Оксиды",formula:"Э<sub>x</sub>O<sub>y</sub>",relatedTable:"molarMasses",what:"Соединения элемента с кислородом. Основные (металл), кислотные (неметалл), амфотерные.",symbols:[{sym:"Э",desc:"элемент"},{sym:"O",desc:"кислород"}],example:{task:"Na₂O, SO₃, Al₂O₃ — характер?",steps:["Na — металл → основной","S — неметалл → кислотный","Al — амфотерный → амфотерный"],answer:"Основной, кислотный, амфотерный"},tip:"Оксид — на втором месте всегда O."},
   {id:"acids",subject:"chem",topic:"classes",grade:"8",title:"Кислоты",formula:"H<sub>n</sub>(кислотный остаток)",relatedTable:"molarMasses",what:"Содержат H, способный замещаться на металл. HCl, H₂SO₄, HNO₃, H₃PO₄.",symbols:[{sym:"H",desc:"первый в формуле"},{sym:"n",desc:"основность"}],example:{task:"Основность H₂SO₄ и H₃PO₄",steps:["H₂SO₄: 2H → двухосновная","H₃PO₄: 3H → трёхосновная"],answer:"2 и 3 соответственно"},tip:"Кислородсодержащие: H₂SO₄, HNO₃. Бескислородные: HCl, H₂S."},
   {id:"bases",subject:"chem",topic:"classes",grade:"8",title:"Основания",formula:"Me(OH)<sub>n</sub>",relatedTable:"molarMasses",what:"Содержат OH⁻. Растворимые — щёлочи (NaOH, KOH, Ca(OH)₂, Ba(OH)₂).",symbols:[{sym:"Me",desc:"металл"},{sym:"OH",desc:"гидроксид"},{sym:"n",desc:"число OH-групп"}],example:{task:"Гидроксид кальция",steps:["Ca(II), OH(I)","Ca(OH)₂"],answer:"Ca(OH)₂"},tip:"Растворимые основания = щёлочи."},
   {id:"salts",subject:"chem",topic:"classes",grade:"8",title:"Соли",formula:"Me<sub>x</sub>(кислотный остаток)<sub>y</sub>",relatedTable:"molarMasses",what:"Продукт замещения H кислоты на металл. NaCl, CuSO₄, CaCO₃.",symbols:[{sym:"Me",desc:"металл"},{sym:"остаток",desc:"SO₄, NO₃, Cl, CO₃"}],example:{task:"Сульфат алюминия",steps:["Al(III), SO₄(II)","Al₂(SO₄)₃"],answer:"Al₂(SO₄)₃"},tip:"Средние, кислые, основные соли — по числу замещённых H."},
-  // ХИМИЯ — ДОПОЛНИТЕЛЬНЫЕ
+
   {id:"solution-fraction",subject:"chem",topic:"calc",grade:"8",title:"Массовая доля растворённого вещества",formula:"ω = m<sub>в-ва</sub> / m<sub>р-ра</sub> · 100%",what:"Доля растворённого вещества в растворе.",symbols:[{sym:"ω",desc:"массовая доля",unit:"%"},{sym:"m<sub>в-ва</sub>",desc:"масса вещества"},{sym:"m<sub>р-ра</sub>",desc:"масса раствора"}],example:{task:"ω соли в 200 г р-ра с 20 г соли",steps:["ω = 20/200 · 100%"],answer:"ω = 10%"},tip:"m(р-ра) = m(в-ва) + m(растворителя)."},
   {id:"atom-structure",subject:"chem",topic:"atom",grade:"8",title:"Строение атома",formula:"Z = p = e",formulaDetails:"n = Ar − Z",what:"Порядковый номер = протоны = электроны. Нейтроны ≈ Ar − Z.",symbols:[{sym:"Z",desc:"заряд ядра"},{sym:"p",desc:"протоны"},{sym:"e",desc:"электроны"},{sym:"n",desc:"нейтроны"}],example:{task:"Строение натрия (Z=11, Ar=23)",steps:["p = 11, e = 11","n = 23 − 11 = 12","Уровни: 2, 8, 1"],answer:"11p, 12n, 11e"},tip:"Число электронных слоёв = номер периода."},
   {id:"relative-density",subject:"chem",topic:"calc",grade:"8",title:"Относительная плотность газа",formula:"D = M₁ / M₂",what:"Отношение молярных масс двух газов. D по H₂ и по воздуху.",symbols:[{sym:"D",desc:"относительная плотность"},{sym:"M₁",desc:"M газа"},{sym:"M₂",desc:"M сравнения (H₂ = 2, воздух ≈ 29)"}],example:{task:"D(CO₂) по H₂",steps:["M(CO₂) = 44","D = 44/2"],answer:"D = 22"},tip:"D по воздуху = M/29."},
   {id:"molar-concentration",subject:"chem",topic:"calc",grade:"8",title:"Молярная концентрация",formula:"C = n / V",relatedTable:"molarMasses",what:"Сколько моль вещества в 1 л раствора.",symbols:[{sym:"C",desc:"концентрация",unit:"моль/л (М)"},{sym:"n",desc:"моли"},{sym:"V",desc:"объём р-ра",unit:"л"}],example:{task:"C для 2 моль в 4 л",steps:["C = 2/4"],answer:"C = 0,5 моль/л"},tip:"1 М = 1 моль/л."},
   {id:"yield",subject:"chem",topic:"calc",grade:"9",title:"Выход продукта реакции",formula:"η = m<sub>практ</sub> / m<sub>теор</sub> · 100%",what:"Отношение практической массы к теоретически возможной.",symbols:[{sym:"η",desc:"выход",unit:"%"},{sym:"m<sub>практ</sub>",desc:"получено фактически"},{sym:"m<sub>теор</sub>",desc:"рассчитано"}],example:{task:"Теор 20 г, практ 16 г",steps:["η = 16/20 · 100%"],answer:"η = 80%"},tip:"Выход всегда ≤ 100%."},
 
-  // ФИЗИКА — ДВИЖЕНИЕ
+
   {id:"speed",subject:"phys",topic:"motion",grade:"7",title:"Скорость",formula:"v = S / t",formulaDetails:"S = v · t &nbsp;|&nbsp; t = S / v",what:"Путь за единицу времени при равномерном движении.",symbols:[{sym:"v",desc:"скорость",unit:"м/с"},{sym:"S",desc:"путь",unit:"м"},{sym:"t",desc:"время",unit:"с"}],example:{task:"120 км за 2 ч",steps:["v = 120/2"],answer:"v = 60 км/ч"},tip:"1 км/ч ≈ 0,28 м/с."},
   {id:"acceleration",subject:"phys",topic:"motion",grade:"9",title:"Ускорение",formula:"a = (v − v₀) / t",formulaDetails:"v = v₀ + a·t",what:"Изменение скорости за единицу времени.",symbols:[{sym:"a",desc:"ускорение",unit:"м/с²"},{sym:"v,v₀",desc:"конечная/начальная скорость"},{sym:"t",desc:"время"}],example:{task:"Скорость с 5 до 15 м/с за 2 с",steps:["a = (15−5)/2"],answer:"a = 5 м/с²"},tip:"При торможении a < 0."},
   {id:"path-accel",subject:"phys",topic:"motion",grade:"9",title:"Путь при равноускоренном движении",formula:"S = v₀t + at²/2",what:"Путь с начальной скоростью и ускорением.",symbols:[{sym:"S",desc:"путь"},{sym:"v₀",desc:"начальная скорость"},{sym:"a",desc:"ускорение"},{sym:"t",desc:"время"}],example:{task:"v₀=0, a=2, t=3",steps:["S = 0·3 + 2·9/2","S = 9"],answer:"S = 9 м"},tip:"При v₀ = 0: S = at²/2."},
-  // ФИЗИКА — ПЛОТНОСТЬ И ДАВЛЕНИЕ
+ 
   {id:"density",subject:"phys",topic:"density",grade:"7",title:"Плотность",formula:"ρ = m / V",formulaDetails:"m = ρV &nbsp;|&nbsp; V = m/ρ",relatedTable:"density",what:"Масса в единице объёма.",symbols:[{sym:"ρ",desc:"плотность",unit:"кг/м³"},{sym:"m",desc:"масса",unit:"кг"},{sym:"V",desc:"объём",unit:"м³"}],example:{task:"1 кг, 0,001 м³",steps:["ρ = 1/0,001"],answer:"ρ = 1000 кг/м³"},tip:"1 г/см³ = 1000 кг/м³. Вода: 1000."},
   {id:"pressure-solid",subject:"phys",topic:"density",grade:"7",title:"Давление твёрдого тела",formula:"p = F / S",what:"Сила, действующая на единицу площади.",symbols:[{sym:"p",desc:"давление",unit:"Па"},{sym:"F",desc:"сила",unit:"Н"},{sym:"S",desc:"площадь",unit:"м²"}],example:{task:"100 Н на 0,02 м²",steps:["p = 100/0,02"],answer:"p = 5000 Па"},tip:"1 кПа = 1000 Па."},
   {id:"pressure-liquid",subject:"phys",topic:"density",grade:"7",title:"Давление жидкости",formula:"p = ρgh",relatedTable:"density",what:"Давление столба жидкости на глубине.",symbols:[{sym:"ρ",desc:"плотность жидкости"},{sym:"g",desc:"≈10 м/с²"},{sym:"h",desc:"глубина"}],example:{task:"Вода, h=2 м",steps:["p = 1000·10·2"],answer:"p = 20 кПа"},tip:"Не зависит от формы сосуда."},
-  // ФИЗИКА — СИЛЫ
+
   {id:"gravity",subject:"phys",topic:"forces",grade:"7",title:"Сила тяжести",formula:"F<sub>тяж</sub> = mg",what:"Сила притяжения Земли.",symbols:[{sym:"F",desc:"сила",unit:"Н"},{sym:"m",desc:"масса",unit:"кг"},{sym:"g",desc:"≈10 м/с²"}],example:{task:"m=2 кг",steps:["F = 2·10"],answer:"F = 20 Н"},tip:"Не путайте массу (кг) и силу (Н)."},
   {id:"newton2",subject:"phys",topic:"forces",grade:"9",title:"Второй закон Ньютона",formula:"F = ma",what:"Ускорение прямо пропорционально силе, обратно массе.",symbols:[{sym:"F",desc:"сила",unit:"Н"},{sym:"m",desc:"масса"},{sym:"a",desc:"ускорение"}],example:{task:"F=6 Н, m=2 кг",steps:["a = 6/2"],answer:"a = 3 м/с²"},tip:"F — равнодействующая всех сил."},
   {id:"hooke",subject:"phys",topic:"forces",grade:"7",title:"Закон Гука",formula:"F<sub>упр</sub> = kΔx",what:"Сила упругости пропорциональна удлинению.",symbols:[{sym:"k",desc:"жёсткость",unit:"Н/м"},{sym:"Δx",desc:"удлинение",unit:"м"}],example:{task:"k=100, Δx=0,05",steps:["F = 100·0,05"],answer:"F = 5 Н"},tip:"См → м: 1 см = 0,01 м."},
   {id:"friction",subject:"phys",topic:"forces",grade:"7",title:"Сила трения",formula:"F<sub>тр</sub> = μN",relatedTable:"friction",what:"Трение скольжения по поверхности.",symbols:[{sym:"μ",desc:"коэффициент трения"},{sym:"N",desc:"сила нормального давления"}],example:{task:"μ=0,2, N=50 Н",steps:["F = 0,2·50"],answer:"F = 10 Н"},tip:"μ зависит от материалов."},
   {id:"archimedes",subject:"phys",topic:"forces",grade:"7",title:"Сила Архимеда",formula:"F<sub>А</sub> = ρ<sub>ж</sub>·g·V",relatedTable:"density",what:"Выталкивающая сила жидкости на погружённое тело.",symbols:[{sym:"F<sub>А</sub>",desc:"сила Архимеда",unit:"Н"},{sym:"ρ<sub>ж</sub>",desc:"плотность жидкости"},{sym:"V",desc:"объём погружённой части"}],example:{task:"V=0,001 м³ в воде",steps:["F = 1000·10·0,001"],answer:"F = 10 Н"},tip:"Равна весу вытесненной жидкости."},
   {id:"float",subject:"phys",topic:"forces",grade:"7",title:"Условие плавания тел",formula:"ρ<sub>тела</sub> ? ρ<sub>жидкости</sub>",relatedTable:"density",what:"Плавание, всплытие, погружение.",symbols:[{sym:"<",desc:"всплывает"},{sym:"=",desc:"плавает на поверхности"},{sym:">",desc:"тонет"}],example:{task:"Лёд в воде",steps:["ρ льда ≈ 900 < 1000","Лёд плавает"],answer:"Плавает"},tip:"Лёд всплывает, потому что ρ льда < ρ воды."},
-  // ФИЗИКА — РАБОТА И ЭНЕРГИЯ
+  
   {id:"work",subject:"phys",topic:"work",grade:"7",title:"Механическая работа",formula:"A = F·S",what:"Работа при перемещении тела силой.",symbols:[{sym:"A",desc:"работа",unit:"Дж"},{sym:"F",desc:"сила",unit:"Н"},{sym:"S",desc:"перемещение",unit:"м"}],example:{task:"F=20 Н, S=5 м",steps:["A = 20·5"],answer:"A = 100 Дж"},tip:"Сила ⊥ перемещению → A=0."},
   {id:"power",subject:"phys",topic:"work",grade:"7",title:"Мощность",formula:"N = A / t",what:"Работа за единицу времени.",symbols:[{sym:"N",desc:"мощность",unit:"Вт"},{sym:"A",desc:"работа",unit:"Дж"},{sym:"t",desc:"время",unit:"с"}],example:{task:"1000 Дж за 10 с",steps:["N = 1000/10"],answer:"N = 100 Вт"},tip:"1 кВт = 1000 Вт."},
   {id:"kinetic",subject:"phys",topic:"energy",grade:"8",title:"Кинетическая энергия",formula:"E<sub>к</sub> = mv² / 2",what:"Энергия движения.",symbols:[{sym:"E<sub>к</sub>",desc:"энергия",unit:"Дж"},{sym:"m",desc:"масса"},{sym:"v",desc:"скорость"}],example:{task:"m=2 кг, v=3 м/с",steps:["E = 2·9/2"],answer:"E = 9 Дж"},tip:"v² — скорость в квадрате."},
   {id:"potential",subject:"phys",topic:"energy",grade:"8",title:"Потенциальная энергия",formula:"E<sub>п</sub> = mgh",what:"Энергия тела на высоте.",symbols:[{sym:"m",desc:"масса"},{sym:"g",desc:"≈10"},{sym:"h",desc:"высота"}],example:{task:"m=2, h=5",steps:["E = 2·10·5"],answer:"E = 100 Дж"},tip:"h от выбранного уровня отсчёта."},
   {id:"efficiency-mech",subject:"phys",topic:"work",grade:"7",title:"КПД механизма",formula:"η = A<sub>п</sub> / A<sub>з</sub> · 100%",what:"Отношение полезной работы к затраченной.",symbols:[{sym:"η",desc:"КПД",unit:"%"},{sym:"A<sub>п</sub>",desc:"полезная работа"},{sym:"A<sub>з</sub>",desc:"затраченная работа"}],example:{task:"Aп=80 Дж, Aз=100 Дж",steps:["η = 80/100 · 100%"],answer:"η = 80%"},tip:"КПД < 100% из-за трения и потерь."},
-  // ФИЗИКА — ТЕПЛОТА
+ 
   {id:"heat-capacity",subject:"phys",topic:"heat",grade:"8",title:"Количество теплоты при нагревании",formula:"Q = cmΔt",formulaDetails:"Δt = t₂ − t₁",relatedTable:"heatCapacity",what:"Теплота для нагревания тела массой m.",symbols:[{sym:"Q",desc:"теплота",unit:"Дж"},{sym:"c",desc:"удельная теплоёмкость",unit:"Дж/(кг·°C)"},{sym:"m",desc:"масса",unit:"кг"},{sym:"Δt",desc:"изменение температуры",unit:"°C"}],example:{task:"m=2 кг воды, Δt=10°C",steps:["Q = 4200·2·10"],answer:"Q = 84000 Дж = 84 кДж"},tip:"При охлаждении Q отрицательна."},
   {id:"heat-melt",subject:"phys",topic:"heat",grade:"8",title:"Теплота плавления",formula:"Q = λm",relatedTable:"melt",what:"Теплота для плавления тела при t пл.",symbols:[{sym:"λ",desc:"удельная теплота плавления",unit:"Дж/кг"},{sym:"m",desc:"масса"}],example:{task:"m=2 кг льда",steps:["Q = 3,4·10⁵ · 2"],answer:"Q = 6,8·10⁵ Дж"},tip:"Для воды λ = 3,4·10⁵ Дж/кг."},
   {id:"heat-vapor",subject:"phys",topic:"heat",grade:"8",title:"Теплота парообразования",formula:"Q = Lm",relatedTable:"vapor",what:"Теплота для превращения жидкости в пар.",symbols:[{sym:"L",desc:"удельная теплота парообразования",unit:"Дж/кг"},{sym:"m",desc:"масса"}],example:{task:"m=1 кг воды",steps:["Q = 2,3·10⁶ · 1"],answer:"Q = 2,3·10⁶ Дж"},tip:"У воды L = 2,3·10⁶ Дж/кг."},
   {id:"heat-burn",subject:"phys",topic:"heat",grade:"8",title:"Теплота сгорания топлива",formula:"Q = qm",relatedTable:"burn",what:"Теплота при полном сгорании топлива.",symbols:[{sym:"q",desc:"удельная теплота сгорания",unit:"Дж/кг"},{sym:"m",desc:"масса топлива"}],example:{task:"m=2 кг бензина",steps:["Q = 4,6·10⁷ · 2"],answer:"Q = 9,2·10⁷ Дж"},tip:"Q = qm — без учёта КПД."},
   {id:"heat-balance",subject:"phys",topic:"heat",grade:"8",title:"Уравнение теплового баланса",formula:"Q<sub>отд</sub> = Q<sub>получ</sub>",what:"Теплота, отданная горячим телом, равна полученной холодным.",symbols:[{sym:"Q<sub>отд</sub>",desc:"отданная теплота"},{sym:"Q<sub>получ</sub>",desc:"полученная теплота"}],example:{task:"Смешивают горячую и холодную воду",steps:["c·m₁·(t₁−t) = c·m₂·(t−t₂)"],answer:"Находят t (температура смеси)"},tip:"В идеале потерь нет."},
-  // ФИЗИКА — ЭЛЕКТРИЧЕСТВО
+ 
   {id:"current",subject:"phys",topic:"electricity",grade:"8",title:"Сила тока",formula:"I = q / t",what:"Заряд, проходящий за единицу времени.",symbols:[{sym:"I",desc:"сила тока",unit:"А"},{sym:"q",desc:"заряд",unit:"Кл"},{sym:"t",desc:"время",unit:"с"}],example:{task:"q=10 Кл за 2 с",steps:["I = 10/2"],answer:"I = 5 А"},tip:"1 А = 1 Кл/с."},
   {id:"ohm",subject:"phys",topic:"electricity",grade:"8",title:"Закон Ома",formula:"I = U / R",formulaDetails:"U = IR &nbsp;|&nbsp; R = U/I",what:"Сила тока прямо пропорциональна напряжению.",symbols:[{sym:"I",desc:"сила тока",unit:"А"},{sym:"U",desc:"напряжение",unit:"В"},{sym:"R",desc:"сопротивление",unit:"Ом"}],example:{task:"U=12 В, R=4 Ом",steps:["I = 12/4"],answer:"I = 3 А"},tip:"Основной закон электричества."},
   {id:"resistance",subject:"phys",topic:"electricity",grade:"8",title:"Сопротивление проводника",formula:"R = ρl / S",relatedTable:"resistivity",what:"Зависит от материала, длины и сечения.",symbols:[{sym:"ρ",desc:"удельное сопротивление",unit:"Ом·мм²/м"},{sym:"l",desc:"длина",unit:"м"},{sym:"S",desc:"площадь сечения",unit:"мм²"}],example:{task:"Медь, l=10 м, S=1 мм²",steps:["R = 0,017·10/1"],answer:"R = 0,17 Ом"},tip:"Длиннее — больше R, толще — меньше."},
@@ -1395,7 +1395,6 @@ document.getElementById("formulaTopicFilter").addEventListener("change",renderFo
 document.getElementById("formulaGradeFilter").addEventListener("change",renderFormulas);
 document.getElementById("formulaFavOnly").addEventListener("change",renderFormulas);
 
-/* ============ ТРЕНАЖЁР ============ */
 let trainer={correct:0,total:0};
 let currentTask=null;
 
@@ -1501,7 +1500,6 @@ function trHardNeutrons(){
   };
 }
 
-/* focusInput=false при инициализации — чтобы страница не уезжала к тренажёру */
 function newTask(focusInput=true){
   const diff=document.getElementById("trainerDifficulty").value;
   const pool=diff==="all"?["easy","medium","hard"]:[diff];
@@ -1548,7 +1546,6 @@ function resetTrainerStats(){
   updateTrainerStats();
 }
 
-/* ============ ТЕМА ============ */
 const themeToggle=document.getElementById("themeToggle");
 function applyTheme(isDark){
   if(isDark){
@@ -1569,7 +1566,7 @@ themeToggle.addEventListener("click",()=>{
   if(saved==="dark")applyTheme(true);
 })();
 
-/* ============ ИНИЦИАЛИЗАЦИЯ ============ */
+
 renderTable();
 renderRef();
 updateTopicFilter();
